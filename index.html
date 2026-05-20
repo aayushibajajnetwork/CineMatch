@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMatch — Movie Recommendation System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Cine<span>Match</span></div>
+    <nav>
+      <a href="#" class="active">Discover</a>
+      <a href="#">Top Rated</a>
+      <a href="#">Watchlist</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">— AI-Powered Movie Discovery</div>
+    <h1>Find Your<br>Next <em>Obsession</em></h1>
+    <p>CineMatch uses collaborative filtering and content-based algorithms to surface movies you'll actually love — not just the popular ones.</p>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-container">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search by title, actor, director...">
+      <button onclick="handleSearch()">SEARCH</button>
+    </div>
+  </div>
+
+  <!-- GENRE FILTERS -->
+  <div class="filters">
+    <button class="genre-btn active" onclick="filterGenre('All', this)">All</button>
+    <button class="genre-btn" onclick="filterGenre('Action', this)">Action</button>
+    <button class="genre-btn" onclick="filterGenre('Drama', this)">Drama</button>
+    <button class="genre-btn" onclick="filterGenre('Sci-Fi', this)">Sci-Fi</button>
+    <button class="genre-btn" onclick="filterGenre('Thriller', this)">Thriller</button>
+    <button class="genre-btn" onclick="filterGenre('Comedy', this)">Comedy</button>
+    <button class="genre-btn" onclick="filterGenre('Horror', this)">Horror</button>
+    <button class="genre-btn" onclick="filterGenre('Animation', this)">Animation</button>
+    <button class="genre-btn" onclick="filterGenre('Romance', this)">Romance</button>
+  </div>
+
+  <!-- SECTION TITLE -->
+  <div class="section-title">
+    <h2 id="sectionHeading">Recommended For You</h2>
+    <span id="movieCount">16 titles</span>
+  </div>
+
+  <!-- MOVIES GRID -->
+  <div class="movies-grid" id="moviesGrid"></div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="icon">🎬</div>
+    <h3>No Movies Found</h3>
+    <p>Try a different search or genre filter.</p>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <div class="section-title" style="padding:0; margin-bottom:0">
+      <h2>How It Works</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-number">01</div>
+        <div class="how-title">Collaborative Filtering</div>
+        <div class="how-desc">Finds users with similar taste and recommends what they enjoyed — like having a movie-savvy friend with your exact preferences.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-number">02</div>
+        <div class="how-title">Content-Based Analysis</div>
+        <div class="how-desc">Analyzes genre, director, cast, and themes of movies you liked to surface similar titles you may have missed.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-number">03</div>
+        <div class="how-title">Hybrid Scoring</div>
+        <div class="how-desc">Combines both approaches with weighted scoring to balance popularity and personalization — avoiding the popularity trap.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>CineMatch — Minor Project · Movie Recommendation System</div>
+    <div>Built with HTML, CSS &amp; JavaScript</div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="movieModal">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div class="modal-header">
+        <div class="modal-poster" id="modalPoster"></div>
+        <div class="modal-meta">
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-tags" id="modalTags"></div>
+          <div class="modal-rating-large" id="modalRating"></div>
+          <div id="modalDirector" style="color:var(--muted); font-size:0.85rem;"></div>
+          <div id="modalCast" style="color:var(--muted); font-size:0.82rem; margin-top:0.3rem;"></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="modalPlot" style="color:var(--muted); line-height:1.7; margin-bottom:1.5rem;"></div>
+        <div class="modal-section-title">Similar Movies</div>
+        <div class="similar-movies" id="similarMovies"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
